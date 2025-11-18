@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoHarvest Fresh - Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+   
+    .hero {
+      position: relative;
+      background: linear-gradient(rgba(12, 40, 13, 0.8), rgba(46, 125, 50, 0.9)), 
+                  url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 6rem 2rem;
+      margin-top: 80px;
+    }
+
+    .hero h2 {
+      background-color: rgba(37, 95, 39, 0.926);
+      display: inline-block;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    .hero button {
+      background: #ff9800;
+      color: white;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+
+    .hero button:hover {
+      background: #f57c00;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .highlights {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: white;
+    }
+
+    .highlights h3 {
+      color: #2e7d32;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .grid div {
+      background: white;
+      border: 1px solid #e0e0e0;
+      padding: 2rem;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .grid div:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    .grid img {
+      width: 100%;
+      max-width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .grid p {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2e7d32;
+      margin: 1rem 0;
+    }
+
+    .featured-image {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cta-section {
+      background: #4caf50;
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .cta-buttons {
+      margin-top: 2rem;
+    }
+
+    .cta-buttons a {
+      display: inline-block;
+      background: #ff9800;
+      color: white;
+      padding: 15px 30px;
+      margin: 0 10px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+
+    .cta-buttons a:hover {
+      background: #f57c00;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      
+      .hero {
+        padding: 4rem 1rem;
+      }
+      
+      .hero h2 {
+        font-size: 1.5rem;
+        padding: 0.8rem 1.5rem;
+      }
+      
+      .cta-buttons a {
+        display: block;
+        margin: 10px auto;
+        max-width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <h1 class="logo">EcoHarvest Fresh</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="products.html">Products</a>
+      <a href="enquiry.html">Enquiry</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Fresh, Organic & Delivered Daily</h2>
+    <
+    <a href="products.html" style="text-decoration: none;">
+      <button>Shop Now</button>
+    </a>
+  </section>
+
+  <section class="highlights">
+    <h3>Our Fresh Picks</h3>
+    <div class="grid">
+      <div>
+        <img src="images/Carrots.jpg" alt="Fresh organic carrots" onerror="this.src='https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80'">
+        <p>Organic Carrots</p>
+        <a href="products.html#carrots" style="text-decoration: none;">
+          <button style="background: #4caf50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; width: 100%;">View Details</button>
+        </a>
+      </div>
+      <div>
+        <img src="images/Apples.jpg" alt="Crisp organic apples" onerror="this.src='https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80'">
+        <p>Organic Apples</p>
+        <a href="products.html#apples" style="text-decoration: none;">
+          <button style="background: #4caf50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; width: 100%;">View Details</button>
+        </a>
+      </div>
+      <div>
+        <img src="images/kale.jpg" alt="Fresh green kale" onerror="this.src='https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80'">
+        <p>Organic Kale</p>
+        <a href="products.html#kale" style="text-decoration: none;">
+          <button style="background: #4caf50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; width: 100%;">View Details</button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Section -->
+  <section class="cta-section">
+    <h2>Ready to Go Organic?</h2>
+    <p>Join thousands of happy customers enjoying fresh, organic produce delivered to their doorstep.</p>
+    <div class="cta-buttons">
+      <a href="products.html">Shop All Products</a>
+      <a href="enquiry.html">Bulk Enquiry</a>
+    </div>
+  </section>
+
+  <img src="https://nutritionsource.hsph.harvard.edu/wp-content/uploads/2024/11/AdobeStock_808358973.jpeg" 
+       alt="Healthy organic vegetables assortment" 
+       class="featured-image">
+
+  <footer>
+    <p>&copy; 2025 EcoHarvest Fresh | All Rights Reserved</p>
+  </footer>
+
+  
+  <script>
+    // Simple function for button click (optional)
+    function shopNow() {
+      window.location.href = 'products.html';
+    }
+
+    // Add loading animation to buttons
+    document.addEventListener('DOMContentLoaded', function() {
+      const buttons = document.querySelectorAll('button');
+      buttons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          // Only add animation if button doesn't have a link parent
+          if (!this.closest('a')) {
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+              this.style.transform = '';
+            }, 150);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

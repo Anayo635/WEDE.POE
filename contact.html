@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - EcoHarvest Fresh | Get in Touch</title>
+  <meta name="description" content="Get in touch with EcoHarvest Fresh. Send us a message or find our contact information for general inquiries and feedback.">
+  <meta name="keywords" content="contact EcoHarvest, organic farm contact, sustainable agriculture support, Cape Town organic">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8f9fa;
+    }
+
+    /* Header Styles */
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 1rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+    }
+
+    nav a:hover {
+      background: #1b5e20;
+    }
+
+    nav a.active {
+      background: #1b5e20;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1200px;
+      margin: 100px auto 0;
+      padding: 2rem;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 1rem;
+      font-size: 2.5rem;
+    }
+
+    .page-description {
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #666;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Contact Layout */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin: 2rem 0;
+    }
+
+    .contact-form-section, .contact-info-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #4caf50;
+      outline: none;
+    }
+
+    .submit-btn {
+      background: #4caf50;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      width: 100%;
+      transition: background 0.3s;
+    }
+
+    .submit-btn:hover {
+      background: #388e3c;
+    }
+
+    /* Contact Information */
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-method {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid #4caf50;
+    }
+
+    .contact-method h3 {
+      color: #2e7d32;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Business Hours */
+    .business-hours {
+      background: #e8f5e9;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 1.5rem 0;
+    }
+
+    .business-hours h3 {
+      color: #2e7d32;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .hours-table tr {
+      border-bottom: 1px solid #c8e6c9;
+    }
+
+    .hours-table td {
+      padding: 0.5rem;
+    }
+
+    .hours-table td:first-child {
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    /* Map */
+    .map-container {
+      width: 100%;
+      height: 400px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      margin: 2rem 0;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Social Media */
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      background: #4caf50;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .social-link:hover {
+      background: #388e3c;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .contact-form-section, .contact-info-section {
+        padding: 1.5rem;
+      }
+      
+      nav {
+        gap: 1rem;
+      }
+      
+      main {
+        padding: 1rem;
+        margin-top: 80px;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .map-container {
+        height: 300px;
+      }
+      
+      .social-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      main {
+        margin-top: 120px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .contact-form-section, .contact-info-section {
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .contact-info-section {
+      animation-delay: 0.2s;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">EcoHarvest Fresh</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a> 
+        <a href="products.html">Products</a>
+        <a href="enquiry.html">Enquiry</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Contact Us</h1>
+    <p class="page-description">
+      We'd love to hear from you! Get in touch with any questions, feedback, or partnership opportunities.
+    </p>
+
+    <div class="contact-layout">
+      <!-- Contact Form Section -->
+      <section class="contact-form-section">
+        <h2>Send us a Message</h2>
+        <form action="#" method="POST">
+          <div class="form-group">
+            <label for="contact-name">Full Name *</label>
+            <input type="text" id="contact-name" name="name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="contact-email">Email Address *</label>
+            <input type="email" id="contact-email" name="email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="contact-phone">Phone Number</label>
+            <input type="tel" id="contact-phone" name="phone" placeholder="+27 12 345 6789">
+          </div>
+          
+          <div class="form-group">
+            <label for="contact-subject">Subject *</label>
+            <select id="contact-subject" name="subject" required>
+              <option value="">Select a subject</option>
+              <option value="general">General Inquiry</option>
+              <option value="partnership">Partnership Opportunity</option>
+              <option value="wholesale">Wholesale Inquiry</option>
+              <option value="complaint">Complaint</option>
+              <option value="feedback">Feedback</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="contact-message">Message *</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Please type your message here..." required></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+      </section>
+
+      <!-- Contact Information Section -->
+      <section class="contact-info-section">
+        <h2>Get in Touch</h2>
+        
+        <div class="contact-methods">
+          <div class="contact-method">
+            <h3>📍 Visit Us</h3>
+            <p><strong>Main Office:</strong><br>123 Green Market Road<br>Stellenbosch<br>Western Cape, 7600</p>
+            <p><strong>Farm Location:</strong><br>456 Organic Valley<br>Franschhoek<br>Western Cape</p>
+          </div>
+          
+          <div class="contact-method">
+            <h3>📞 Call Us</h3>
+            <p><strong>Main Line:</strong> +27 21 123 4567</p>
+            <p><strong>Sales:</strong> +27 21 123 4568</p>
+            <p><strong>Support:</strong> +27 21 123 4569</p>
+          </div>
+          
+          <div class="contact-method">
+            <h3>✉️ Email Us</h3>
+            <p><strong>General:</strong> info@ecoharvest.co.za</p>
+            <p><strong>Sales:</strong> orders@ecoharvest.co.za</p>
+            <p><strong>Support:</strong> support@ecoharvest.co.za</p>
+          </div>
+        </div>
+
+        <!-- Business Hours -->
+        <div class="business-hours">
+          <h3>🕒 Business Hours</h3>
+          <table class="hours-table">
+            <tr>
+              <td>Monday - Friday</td>
+              <td>8:00 AM - 5:00 PM</td>
+            </tr>
+            <tr>
+              <td>Saturday</td>
+              <td>8:00 AM - 1:00 PM</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td>Closed</td>
+            </tr>
+            <tr>
+              <td>Public Holidays</td>
+              <td>Closed</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Interactive Map -->
+        <div class="location-section">
+          <h3>📍 Find Us</h3>
+          <div class="map-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52898.12204502609!2d18.81634729448764!3d-33.92490029404103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dcdb2caffffffff%3A0x29781b7d2e4fd59e!2sStellenbosch%2C%20South%20Africa!5e0!3m2!1sen!2sza!4v1700000000000!5m2!1sen!2sza" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="social-section">
+          <h3>🌐 Follow Us</h3>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <span>📘</span> Facebook
+            </a>
+            <a href="#" class="social-link">
+              <span>📷</span> Instagram
+            </a>
+            <a href="#" class="social-link">
+              <span>🐦</span> Twitter
+            </a>
+            <a href="#" class="social-link">
+              <span>💼</span> LinkedIn
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 EcoHarvest Fresh | All Rights Reserved</p>
+  </footer>
+</body>
+</html>

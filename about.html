@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - EcoHarvest Fresh | Sustainable Organic Farming</title>
+  <meta name="description" content="Learn about EcoHarvest's mission, sustainable farming practices, and our commitment to organic agriculture in South Africa.">
+  <meta name="keywords" content="organic farming, sustainable agriculture, eco-friendly, local farmers, South Africa organic">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Additional styles for new elements */
+    .about-section {
+      margin: 2rem 0;
+      padding: 2rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .goal-item {
+      background: #e8f5e9;
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .faq-section {
+      margin: 3rem 0;
+    }
+
+    .accordion-item {
+      border: 1px solid #e0e0e0;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .accordion-btn {
+      background: #4caf50;
+      color: white;
+      padding: 1.2rem;
+      width: 100%;
+      text-align: left;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s;
+    }
+
+    .accordion-btn:hover {
+      background: #388e3c;
+    }
+
+    .accordion-btn.active {
+      background: #2e7d32;
+    }
+
+    .accordion-content {
+      padding: 0 1.2rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      background: #f9f9f9;
+    }
+
+    .accordion-content p {
+      padding: 1.2rem 0;
+    }
+
+    .accordion-icon {
+      font-weight: bold;
+      transition: transform 0.3s;
+    }
+
+    .accordion-btn.active .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .about-image {
+      width: 100%;
+      max-width: 600px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 2rem auto;
+      display: block;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 768px) {
+      .goals-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .about-section {
+        padding: 1rem;
+        margin: 1rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">EcoHarvest Fresh</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="products.html">Products</a>
+      <a href="enquiry.html">Enquiry</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>About EcoHarvest Fresh</h1>
+    
+
+    <section class="about-section">
+      <h2>Our Mission & Values</h2>
+      <p>EcoHarvest Fresh is a community-driven organic grocery store offering fresh produce, dairy, and pantry essentials. We believe in sustainability and healthy living.</p>
+      
+      <div class="goals-grid">
+        <div class="goal-item">
+          <h3>🌱 Sustainable Farming</h3>
+          <p>We practice and promote eco-friendly agricultural methods that protect our environment</p>
+        </div>
+        <div class="goal-item">
+          <h3>👨‍🌾 Support Local Farmers</h3>
+          <p>We partner with local farmers to bring you the freshest produce while supporting our community</p>
+        </div>
+        <div class="goal-item">
+          <h3>💚 Health & Wellness</h3>
+          <p>We're committed to providing nutritious, chemical-free food for healthier lifestyles</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="about-section">
+      <h2>Our Mission</h2>
+      <p>To provide affordable, organic, and locally sourced products while supporting local farmers and promoting sustainable agricultural practices that protect our ecosystem for future generations.</p>
+    </section>
+
+    
+    <section class="about-section">
+      <h2>Our Vision</h2>
+      <p>A healthier community that thrives on organic living and eco-conscious choices, where everyone has access to fresh, nutritious food while supporting local economies and environmental sustainability.</p>
+    </section>
+
+    
+    <section class="about-section">
+      <h2>Our Sustainability Goals</h2>
+      <div class="goals-grid">
+        <div class="goal-item">
+          <h3>Carbon Neutral by 2026</h3>
+          <p>Implementing carbon-neutral delivery systems and operations</p>
+        </div>
+        <div class="goal-item">
+          <h3>Zero Waste Packaging</h3>
+          <p>Eliminating single-use plastics from all packaging by 2025</p>
+        </div>
+        <div class="goal-item">
+          <h3>Local Sourcing</h3>
+          <p>95% of our produce sourced within 100km radius</p>
+        </div>
+        <div class="goal-item">
+          <h3>Farmer Partnerships</h3>
+          <p>Supporting 50+ local organic farms by 2026</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <img src="https://fullofplants.com/wp-content/uploads/2019/09/10-Minute-Ginger-Carrot-Kale-Salad-vegan-healthy-and-light-thumb-720x720.jpg" 
+         alt="Fresh organic vegetables including carrots, kale and ginger arranged beautifully" 
+         class="about-image">
+
+
+    <section class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-btn">Are your products certified organic? <span class="accordion-icon">+</span></button>
+          <div class="accordion-content">
+            <p>Yes! All our products are certified organic by SAOSO (South African Organic Sector Organisation). We maintain complete transparency in our farming practices and regularly undergo inspections to ensure we meet the highest organic standards.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn">How do you ensure product freshness? <span class="accordion-icon">+</span></button>
+          <div class="accordion-content">
+            <p>We harvest within 24 hours of delivery and use temperature-controlled logistics. Our produce never sits in storage for more than 48 hours before reaching your doorstep. We work directly with local farms to minimize transportation time.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn">Do you support local farmers? <span class="accordion-icon">+</span></button>
+          <div class="accordion-content">
+            <p>Absolutely! We work directly with small-to-medium organic farms across South Africa, ensuring fair compensation and long-term partnerships. Over 80% of our produce comes from local farmers within 150km of our distribution centers.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn">What makes your products different? <span class="accordion-icon">+</span></button>
+          <div class="accordion-content">
+            <p>Our products are not just organic - they're locally sourced, harvested at peak freshness, and delivered through sustainable supply chains. We prioritize heirloom varieties and support biodiversity through our farming partnerships.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn">How can I trust your quality standards? <span class="accordion-icon">+</span></button>
+          <div class="accordion-content">
+            <p>We conduct regular third-party testing for pesticide residues, heavy metals, and nutritional content. All our partner farms follow strict organic protocols, and we maintain complete traceability from farm to table.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 EcoHarvest Fresh | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Accordion functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const accordionBtns = document.querySelectorAll('.accordion-btn');
+      
+      accordionBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          // Toggle active class
+          this.classList.toggle('active');
+          
+          // Toggle content visibility
+          const content = this.nextElementSibling;
+          const icon = this.querySelector('.accordion-icon');
+          
+          if (content.style.maxHeight) {
+            content.style.maxHeight = null;
+            icon.textContent = '+';
+          } else {
+            content.style.maxHeight = content.scrollHeight + "px";
+            icon.textContent = '−';
+          }
+        });
+      });
+    });
+
+    // Simple animation for page load
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelector('main').style.opacity = '0';
+      document.querySelector('main').style.transition = 'opacity 0.5s ease-in';
+      
+      setTimeout(() => {
+        document.querySelector('main').style.opacity = '1';
+      }, 100);
+    });
+  </script>
+</body>
+</html>

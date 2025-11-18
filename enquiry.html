@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Enquiry - EcoHarvest Fresh | Get Quotes & Pricing</title>
+  <meta name="description" content="Get quotes for bulk orders or specific product enquiries. Our team will provide pricing and availability information for organic produce.">
+  <meta name="keywords" content="product enquiry, bulk orders, pricing, organic produce quotes, wholesale">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Additional styles for new elements */
+    .page-description {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #666;
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .ajax-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #4caf50;
+      outline: none;
+    }
+
+    .error-message {
+      color: #e74c3c;
+      font-size: 14px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .success-message {
+      background: #e8f5e9;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+      border-left: 4px solid #4caf50;
+    }
+
+    .submit-btn {
+      background: #4caf50;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      width: 100%;
+      transition: background 0.3s;
+    }
+
+    .submit-btn:hover {
+      background: #388e3c;
+    }
+
+    .submit-btn:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .process-info {
+      margin-top: 4rem;
+      padding: 2rem;
+      background: #f8f9fa;
+      border-radius: 10px;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .step {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #4caf50;
+      font-size: 1.5rem;
+    }
+
+    .step h3 {
+      color: #2e7d32;
+      margin-bottom: 1rem;
+    }
+
+    .quote-preview {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 5px;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+
+    .quote-details {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      border-left: 4px solid #4caf50;
+    }
+
+    @media (max-width: 768px) {
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+      
+      .step:not(:last-child)::after {
+        display: none;
+      }
+      
+      .ajax-form {
+        padding: 1rem;
+      }
+    }
+
+    .loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .form-success {
+      animation: successPulse 2s ease-in-out;
+    }
+
+    @keyframes successPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">EcoHarvest Fresh</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="products.html">Products</a>
+      <a href="enquiry.html" class="active">Enquiry</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  
+  <main>
+    <h1>Product Enquiry</h1>
+    <p class="page-description">Looking for bulk orders or specific product information? Fill out the form below and we'll provide you with pricing and availability details within 24 hours.</p>
+
+    <form id="enquiry-form" class="ajax-form">
+      <div class="form-group">
+        <label for="enquiry-name">Full Name *</label>
+        <input type="text" id="enquiry-name" name="name" required>
+        <span class="error-message" id="name-error"></span>
+      </div>
+      
+      <div class="form-group">
+        <label for="enquiry-email">Email Address *</label>
+        <input type="email" id="enquiry-email" name="email" required>
+        <span class="error-message" id="email-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="enquiry-phone">Phone Number</label>
+        <input type="tel" id="enquiry-phone" name="phone" placeholder="+27 12 345 6789">
+        <span class="error-message" id="phone-error"></span>
+      </div>
+      
+      <div class="form-group">
+        <label for="enquiry-product">Product Interest *</label>
+        <select id="enquiry-product" name="product" required>
+          <option value="">Select a product category</option>
+          <option value="organic-fruits">Organic Fruits</option>
+          <option value="fresh-vegetables">Fresh Vegetables</option>
+          <option value="seasonal-packs">Seasonal Packs</option>
+          <option value="bulk-order">Bulk Order (Mixed)</option>
+          <option value="custom-pack">Custom Package</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="enquiry-quantity">Estimated Quantity (kg/units)</label>
+        <input type="number" id="enquiry-quantity" name="quantity" min="1" placeholder="e.g., 50">
+      </div>
+
+      <div class="form-group">
+        <label for="enquiry-frequency">Delivery Frequency</label>
+        <select id="enquiry-frequency" name="frequency">
+          <option value="">Select frequency</option>
+          <option value="once">One-time order</option>
+          <option value="weekly">Weekly delivery</option>
+          <option value="bi-weekly">Bi-weekly delivery</option>
+          <option value="monthly">Monthly delivery</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="enquiry-urgency">Urgency Level</label>
+        <select id="enquiry-urgency" name="urgency">
+          <option value="standard">Standard (1-2 days)</option>
+          <option value="urgent">Urgent (Same day)</option>
+          <option value="planned">Planned (Next week+)</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="enquiry-message">Specific Requirements *</label>
+        <textarea id="enquiry-message" name="message" rows="5" placeholder="Please provide details about your specific needs, preferred delivery dates, or any special requirements..." required></textarea>
+        <span class="error-message" id="message-error"></span>
+      </div>
+      
+      <button type="submit" class="submit-btn" id="submit-btn">Get Quote</button>
+      <div id="form-response"></div>
+    </form>
+
+    <!-- Processing Information -->
+    <section class="process-info">
+      <h2>What Happens Next?</h2>
+      <div class="process-steps">
+        <div class="step">
+          <h3>1. Submit Enquiry</h3>
+          <p>Fill out the form with your specific requirements and product needs</p>
+        </div>
+        <div class="step">
+          <h3>2. Receive Quote</h3>
+          <p>We'll calculate pricing based on your quantity and delivery needs</p>
+        </div>
+        <div class="step">
+          <h3>3. Confirm Order</h3>
+          <p>Review and confirm your order details with our team</p>
+        </div>
+        <div class="step">
+          <h3>4. Fresh Delivery</h3>
+          <p>Your organic produce delivered fresh to your location</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 EcoHarvest Fresh | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Form validation and submission
+    document.addEventListener('DOMContentLoaded', function() {
+      const enquiryForm = document.getElementById('enquiry-form');
+      const submitBtn = document.getElementById('submit-btn');
+      
+      if (enquiryForm) {
+        enquiryForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          if (validateForm()) {
+            submitEnquiryForm();
+          }
+        });
+      }
+
+      // Real-time validation
+      const inputs = enquiryForm.querySelectorAll('input, textarea, select');
+      inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+          validateField(this);
+        });
+        
+        input.addEventListener('input', function() {
+          clearFieldError(this);
+        });
+      });
+    });
+
+    // Validate entire form
+    function validateForm() {
+      let isValid = true;
+      
+      // Clear previous errors
+      clearAllErrors();
+      
+      // Name validation
+      const name = document.getElementById('enquiry-name');
+      if (!name.value.trim()) {
+        showError('name-error', 'Full name is required');
+        isValid = false;
+      }
+      
+      // Email validation
+      const email = document.getElementById('enquiry-email');
+      if (!email.value.trim()) {
+        showError('email-error', 'Email address is required');
+        isValid = false;
+      } else if (!isValidEmail(email.value)) {
+        showError('email-error', 'Please enter a valid email address');
+        isValid = false;
+      }
+      
+      // Phone validation (optional but if provided, validate)
+      const phone = document.getElementById('enquiry-phone');
+      if (phone.value.trim() && !isValidPhone(phone.value)) {
+        showError('phone-error', 'Please enter a valid phone number');
+        isValid = false;
+      }
+      
+      // Product selection validation
+      const product = document.getElementById('enquiry-product');
+      if (!product.value) {
+        showError('product-error', 'Please select a product category');
+        isValid = false;
+      }
+      
+      // Message validation
+      const message = document.getElementById('enquiry-message');
+      if (!message.value.trim()) {
+        showError('message-error', 'Please provide your specific requirements');
+        isValid = false;
+      } else if (message.value.trim().length < 10) {
+        showError('message-error', 'Please provide more details (minimum 10 characters)');
+        isValid = false;
+      }
+      
+      return isValid;
+    }
+
+    // Validate individual field
+    function validateField(field) {
+      const fieldId = field.id;
+      const value = field.value.trim();
+      
+      switch (fieldId) {
+        case 'enquiry-name':
+          if (!value) {
+            showError('name-error', 'Full name is required');
+          }
+          break;
+          
+        case 'enquiry-email':
+          if (!value) {
+            showError('email-error', 'Email address is required');
+          } else if (!isValidEmail(value)) {
+            showError('email-error', 'Please enter a valid email address');
+          }
+          break;
+          
+        case 'enquiry-phone':
+          if (value && !isValidPhone(value)) {
+            showError('phone-error', 'Please enter a valid phone number');
+          }
+          break;
+          
+        case 'enquiry-message':
+          if (!value) {
+            showError('message-error', 'Please provide your specific requirements');
+          } else if (value.length < 10) {
+            showError('message-error', 'Please provide more details (minimum 10 characters)');
+          }
+          break;
+      }
+    }
+
+    // Email validation
+    function isValidEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+
+    // Phone validation (South African format)
+    function isValidPhone(phone) {
+      const phoneRegex = /^[\+]?[0-9\s\-\(\)]{10,}$/;
+      return phoneRegex.test(phone);
+    }
+
+    // Show error message
+    function showError(elementId, message) {
+      const errorElement = document.getElementById(elementId);
+      const inputElement = document.getElementById(elementId.replace('-error', ''));
+      
+      errorElement.textContent = message;
+      errorElement.style.display = 'block';
+      inputElement.style.borderColor = '#e74c3c';
+    }
+
+    // Clear field error
+    function clearFieldError(field) {
+      const fieldId = field.id;
+      const errorElement = document.getElementById(fieldId + '-error');
+      
+      if (errorElement) {
+        errorElement.textContent = '';
+        errorElement.style.display = 'none';
+        field.style.borderColor = '#e0e0e0';
+      }
+    }
+
+    // Clear all errors
+    function clearAllErrors() {
+      const errorElements = document.querySelectorAll('.error-message');
+      const inputs = document.querySelectorAll('input, textarea, select');
+      
+      errorElements.forEach(element => {
+        element.textContent = '';
+        element.style.display = 'none';
+      });
+      
+      inputs.forEach(input => {
+        input.style.borderColor = '#e0e0e0';
+      });
+    }
+
+    // Submit enquiry form
+    function submitEnquiryForm() {
+      const form = document.getElementById('enquiry-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const responseElement = document.getElementById('form-response');
+      
+      // Show loading state
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing...';
+      form.classList.add('loading');
+      
+      
+      setTimeout(() => {
+        
+        const formData = {
+          name: document.getElementById('enquiry-name').value,
+          email: document.getElementById('enquiry-email').value,
+          phone: document.getElementById('enquiry-phone').value,
+          product: document.getElementById('enquiry-product').value,
+          quantity: document.getElementById('enquiry-quantity').value || 'Not specified',
+          frequency: document.getElementById('enquiry-frequency').value || 'Not specified',
+          urgency: document.getElementById('enquiry-urgency').value,
+          message: document.getElementById('enquiry-message').value
+        };
+        
+        
+        const quote = calculateQuote(formData);
+        
+    
+        responseElement.innerHTML = `
+          <div class="success-message form-success">
+            <h3>✅ Quote Prepared Successfully!</h3>
+            <div class="quote-details">
+              <h4>Estimated Quote for ${formData.name}</h4>
+              <p><strong>Product:</strong> ${getProductName(formData.product)}</p>
+              <p><strong>Estimated Cost:</strong> ${quote.estimatedCost}</p>
+              <p><strong>Delivery Timeline:</strong> ${quote.deliveryTimeline}</p>
+              <p><strong>Notes:</strong> ${quote.notes}</p>
+            </div>
+            <p>We've sent a detailed quote to <strong>${formData.email}</strong>. Our team will contact you within 24 hours to confirm your order.</p>
+            <div class="quote-preview">
+              <p><strong>Next Steps:</strong> Check your email for the complete quotation and contact details for our sales team.</p>
+            </div>
+          </div>
+        `;
+        
+        
+        form.reset();
+        form.classList.remove('loading');
+        form.classList.add('form-success');
+        
+        
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Get Another Quote';
+        
+        
+        responseElement.scrollIntoView({ behavior: 'smooth' });
+        
+      }, 2000); 
+    }
+
+
+    function calculateQuote(formData) {
+      const basePrices = {
+        'organic-fruits': 45,
+        'fresh-vegetables': 35,
+        'seasonal-packs': 120,
+        'bulk-order': 80,
+        'custom-pack': 100
+      };
+      
+      const quantity = parseInt(formData.quantity) || 1;
+      const basePrice = basePrices[formData.product] || 50;
+      const estimatedCost = 'R' + (basePrice * quantity).toFixed(2);
+      
+      let deliveryTimeline = '2-3 business days';
+      if (formData.urgency === 'urgent') {
+        deliveryTimeline = 'Same day delivery';
+      } else if (formData.urgency === 'planned') {
+        deliveryTimeline = '1 week advance notice';
+      }
+      
+      const notes = 'Price includes delivery within 50km radius. Bulk discounts available for orders over 100kg.';
+      
+      return {
+        estimatedCost,
+        deliveryTimeline,
+        notes
+      };
+    }
+
+    
+    function getProductName(productKey) {
+      const productNames = {
+        'organic-fruits': 'Organic Fruits',
+        'fresh-vegetables': 'Fresh Vegetables',
+        'seasonal-packs': 'Seasonal Packs',
+        'bulk-order': 'Bulk Mixed Order',
+        'custom-pack': 'Custom Package'
+      };
+      
+      return productNames[productKey] || 'Selected Products';
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelector('main').style.opacity = '0';
+      document.querySelector('main').style.transition = 'opacity 0.5s ease-in';
+      
+      setTimeout(() => {
+        document.querySelector('main').style.opacity = '1';
+      }, 100);
+    });
+  </script>
+</body>
+</html>
